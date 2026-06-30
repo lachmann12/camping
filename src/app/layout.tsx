@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Camping Availability',
   description: 'Browse NY State Parks camping availability via Reserve America',
   icons: {
-    icon: '/favicon.svg',
+    icon: '/images/icons/tent.png',
   },
 };
 

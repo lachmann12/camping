@@ -1,6 +1,9 @@
 'use client';
 
+import CampIcon from './CampIcon';
 import EmptyState from './EmptyState';
+import SectionHeading from './SectionHeading';
+import { friSunAvailabilityClass as availabilityClass } from '@/lib/availability';
 import { formatRange } from '@/lib/weekends';
 import type { WeekendBlock, WeekendTripResult } from '@/lib/types';
 
@@ -13,14 +16,6 @@ interface FriSunFinderProps {
   onWeeksChange: (w: number) => void;
   onRefresh: () => void;
   onSelectTrip: (arrival: string, nights: number) => void;
-}
-
-function availabilityClass(count: number, total: number): string {
-  if (count === 0) return 'none';
-  const ratio = count / total;
-  if (ratio >= 0.2) return 'high';
-  if (ratio >= 0.06) return 'medium';
-  return 'low';
 }
 
 function friSunTrip(block: WeekendBlock): WeekendTripResult | undefined {
@@ -46,14 +41,13 @@ export default function FriSunFinder({
   return (
     <section className="card weekend-finder fri-sun-finder">
       <div className="summary weekend-summary">
-        <div>
-          <h2>Friday → Sunday</h2>
+        <SectionHeading icon="sleeping-bag" title="Friday → Sunday">
           <p>
             Full weekend stays — arrive <strong>Friday</strong>, leave <strong>Sunday</strong>{' '}
             (2 nights). Harder to book than single nights; this scan finds which weekends have
             openings.
           </p>
-        </div>
+        </SectionHeading>
         <div className="weekend-controls">
           <label className="inline-check">
             <input
@@ -74,6 +68,7 @@ export default function FriSunFinder({
             </select>
           </label>
           <button type="button" className="primary" onClick={onRefresh} disabled={loading}>
+            <CampIcon name="sleeping-bag" size={18} />
             {loading ? 'Scanning…' : 'Scan weekends'}
           </button>
         </div>

@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchMatrix, fetchParks, fetchSearch, fetchWeekendScan } from '@/lib/api';
+import CampIcon from './CampIcon';
 import EmptyState from './EmptyState';
 import FriSunFinder from './FriSunFinder';
 import SiteCard from './SiteCard';
@@ -198,7 +199,10 @@ function CampingApp() {
         <section className="controls card">
           <div className="control-row">
             <label>
-              Campground
+              <span className="label-with-icon">
+                <CampIcon name="compass" size={18} />
+                Campground
+              </span>
               <select
                 value={park?.parkId ?? ''}
                 onChange={(e) => {
@@ -220,14 +224,7 @@ function CampingApp() {
                 className={mode === 'weekends' ? 'active' : ''}
                 onClick={() => setMode('weekends')}
               >
-                <Image
-                  src="/images/camping-scene.png"
-                  alt=""
-                  width={18}
-                  height={18}
-                  className="mode-icon"
-                  aria-hidden="true"
-                />
+                <CampIcon name="campfire" size={20} />
                 Weekends
               </button>
               <button
@@ -235,14 +232,7 @@ function CampingApp() {
                 className={mode === 'fri-sun' ? 'active' : ''}
                 onClick={() => setMode('fri-sun')}
               >
-                <Image
-                  src="/images/bear-picnic.png"
-                  alt=""
-                  width={18}
-                  height={18}
-                  className="mode-icon"
-                  aria-hidden="true"
-                />
+                <CampIcon name="sleeping-bag" size={20} />
                 Fri → Sun
               </button>
               <button
@@ -250,7 +240,7 @@ function CampingApp() {
                 className={mode === 'search' ? 'active' : ''}
                 onClick={() => setMode('search')}
               >
-                <span className="mode-icon-emoji" aria-hidden="true">🔍</span>
+                <CampIcon name="compass" size={20} />
                 Date Search
               </button>
               <button
@@ -258,16 +248,25 @@ function CampingApp() {
                 className={mode === 'matrix' ? 'active' : ''}
                 onClick={() => setMode('matrix')}
               >
-                <span className="mode-icon-emoji" aria-hidden="true">📅</span>
+                <CampIcon name="tree" size={20} />
                 2-Week Grid
               </button>
             </div>
           </div>
 
           <div className="weekend-presets">
-            <span className="presets-label">Quick weekend trips:</span>
+            <span className="presets-label">
+              <CampIcon name="backpack" size={18} />
+              Quick weekend trips:
+            </span>
             {WEEKEND_PRESETS.map((preset) => {
               const trip = arrivalForTrip(preset.type);
+              const presetIcon =
+                preset.type === 'fri-sat'
+                  ? 'campfire'
+                  : preset.type === 'sat-sun'
+                    ? 'picnic-table'
+                    : 'sleeping-bag';
               return (
                 <button
                   key={preset.type}
@@ -276,7 +275,10 @@ function CampingApp() {
                   onClick={() => applyWeekendPreset(preset.type)}
                   title={preset.description}
                 >
-                  <span className="preset-name">{preset.label}</span>
+                  <span className="preset-chip-row">
+                    <CampIcon name={presetIcon} size={18} />
+                    <span className="preset-name">{preset.label}</span>
+                  </span>
                   <span className="preset-dates">{formatRange(trip.arrival, trip.departure)}</span>
                 </button>
               );
@@ -286,7 +288,10 @@ function CampingApp() {
               className="preset-chip subtle"
               onClick={() => applyWeekendPreset('fri-sat', addDays(nextFridayIso(), 7))}
             >
-              <span className="preset-name">Next Fri → Sat</span>
+              <span className="preset-chip-row">
+                <CampIcon name="campfire" size={18} />
+                <span className="preset-name">Next Fri → Sat</span>
+              </span>
               <span className="preset-dates">
                 {formatRange(
                   arrivalForTrip('fri-sat', addDays(nextFridayIso(), 7)).arrival,
@@ -299,7 +304,10 @@ function CampingApp() {
               className="preset-chip subtle"
               onClick={() => applyWeekendPreset('sat-sun', addDays(nextFridayIso(), 7))}
             >
-              <span className="preset-name">Next Sat → Sun</span>
+              <span className="preset-chip-row">
+                <CampIcon name="picnic-table" size={18} />
+                <span className="preset-name">Next Sat → Sun</span>
+              </span>
               <span className="preset-dates">
                 {formatRange(
                   arrivalForTrip('sat-sun', addDays(nextFridayIso(), 7)).arrival,
@@ -312,7 +320,10 @@ function CampingApp() {
               className={`preset-chip ${tripType === 'fri-sun' && mode === 'search' ? 'active' : ''}`}
               onClick={() => applyWeekendPreset('fri-sun')}
             >
-              <span className="preset-name">Fri → Sun</span>
+              <span className="preset-chip-row">
+                <CampIcon name="sleeping-bag" size={18} />
+                <span className="preset-name">Fri → Sun</span>
+              </span>
               <span className="preset-dates">
                 {formatRange(
                   arrivalForTrip('fri-sun').arrival,
@@ -392,6 +403,7 @@ function CampingApp() {
 
           {mode !== 'weekends' && mode !== 'fri-sun' && (
             <button type="button" className="primary" onClick={load} disabled={loading}>
+              <CampIcon name="campfire" size={18} />
               {loading ? 'Loading…' : 'Refresh'}
             </button>
           )}
@@ -522,14 +534,11 @@ function CampingApp() {
       </main>
 
       <footer className="footer">
-        <Image
-          src="/images/camping-scene.png"
-          alt=""
-          width={48}
-          height={48}
-          className="footer-icon"
-          aria-hidden="true"
-        />
+        <div className="footer-icons" aria-hidden="true">
+          <CampIcon name="tent" size={32} />
+          <CampIcon name="campfire" size={32} />
+          <CampIcon name="tree" size={32} />
+        </div>
         <p>
           Data from Reserve America HTML endpoints · see{' '}
           <code>docs/reserve-america-api.md</code> in the repo

@@ -1,6 +1,9 @@
 'use client';
 
+import CampIcon from './CampIcon';
 import EmptyState from './EmptyState';
+import SectionHeading from './SectionHeading';
+import { weekendAvailabilityClass as availabilityClass } from '@/lib/availability';
 import { formatRange } from '@/lib/weekends';
 import type { WeekendBlock, WeekendTripResult, WeekendTripType } from '@/lib/types';
 
@@ -13,14 +16,6 @@ interface WeekendFinderProps {
   onWeeksChange: (w: number) => void;
   onRefresh: () => void;
   onSelectTrip: (arrival: string, nights: number, type: WeekendTripType) => void;
-}
-
-function availabilityClass(count: number, total: number): string {
-  if (count === 0) return 'none';
-  const ratio = count / total;
-  if (ratio >= 0.25) return 'high';
-  if (ratio >= 0.08) return 'medium';
-  return 'low';
 }
 
 function TripCell({
@@ -66,13 +61,12 @@ export default function WeekendFinder({
   return (
     <section className="card weekend-finder">
       <div className="summary weekend-summary">
-        <div>
-          <h2>Weekend Finder</h2>
+        <SectionHeading icon="campfire" title="Weekend Finder">
           <p>
             Scan upcoming weekends for <strong>Friday → Saturday</strong> and{' '}
             <strong>Saturday → Sunday</strong> (1 night each).
           </p>
-        </div>
+        </SectionHeading>
         <div className="weekend-controls">
           <label className="inline-check">
             <input
@@ -93,6 +87,7 @@ export default function WeekendFinder({
             </select>
           </label>
           <button type="button" className="primary" onClick={onRefresh} disabled={loading}>
+            <CampIcon name="campfire" size={18} />
             {loading ? 'Scanning…' : 'Scan weekends'}
           </button>
         </div>
