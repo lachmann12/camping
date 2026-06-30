@@ -1,5 +1,6 @@
 'use client';
 
+import EmptyState from './EmptyState';
 import { formatRange } from '@/lib/weekends';
 import type { WeekendBlock, WeekendTripResult } from '@/lib/types';
 
@@ -85,7 +86,7 @@ export default function FriSunFinder({
       )}
 
       {!loading && filtered.length === 0 && (
-        <p className="empty">No Friday → Sunday openings in this range.</p>
+        <EmptyState>No Friday → Sunday openings in this range.</EmptyState>
       )}
 
       {filtered.length > 0 && (

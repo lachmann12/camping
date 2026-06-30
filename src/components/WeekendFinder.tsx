@@ -1,5 +1,6 @@
 'use client';
 
+import EmptyState from './EmptyState';
 import { formatRange } from '@/lib/weekends';
 import type { WeekendBlock, WeekendTripResult, WeekendTripType } from '@/lib/types';
 
@@ -104,7 +105,7 @@ export default function WeekendFinder({
       )}
 
       {!loading && filtered.length === 0 && (
-        <p className="empty">No matching weekends with availability.</p>
+        <EmptyState>No matching weekends with availability.</EmptyState>
       )}
 
       {filtered.length > 0 && (

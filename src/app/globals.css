@@ -25,9 +25,11 @@ body {
 }
 
 .header {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 55%, #40916c 100%);
   color: #f8fff9;
-  padding: 2rem 1.5rem;
+  padding: 2rem 1.5rem 2.5rem;
   box-shadow: 0 4px 24px rgba(27, 67, 50, 0.25);
 }
 
@@ -36,9 +38,39 @@ body {
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 1.5rem;
   flex-wrap: wrap;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  min-width: 16rem;
+}
+
+.header-icon {
+  flex-shrink: 0;
+  width: 5rem;
+  height: auto;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
+}
+
+.header-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.header-bear {
+  width: 9.5rem;
+  height: auto;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.18));
+  margin-bottom: -1.5rem;
 }
 
 .eyebrow {
@@ -128,12 +160,26 @@ body {
 }
 
 .mode-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font: inherit;
   padding: 0.55rem 1rem;
   border: none;
   background: #f4f8f5;
   cursor: pointer;
   color: #1b4332;
+}
+
+.mode-icon {
+  width: 1.125rem;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.mode-icon-emoji {
+  font-size: 0.95rem;
+  line-height: 1;
 }
 
 .mode-toggle button.active {
@@ -390,11 +436,41 @@ body {
   margin: 1rem 0 0;
 }
 
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem 0.5rem;
+  text-align: center;
+}
+
+.empty-state-bear {
+  width: 8.75rem;
+  height: auto;
+  opacity: 0.92;
+}
+
+.empty-state .empty {
+  margin: 0;
+  max-width: 24rem;
+}
+
 .footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
   text-align: center;
   padding: 1.5rem;
   color: #6b8f7a;
   font-size: 0.85rem;
+}
+
+.footer-icon {
+  width: 3rem;
+  height: auto;
+  opacity: 0.75;
 }
 
 .footer code {
@@ -980,4 +1056,22 @@ body {
   font-size: 0.85rem;
   font-weight: 600;
   color: #2d6a4f;
+}
+
+@media (max-width: 720px) {
+  .header-bear {
+    width: 6.5rem;
+    margin-bottom: -0.75rem;
+  }
+
+  .header-icon {
+    width: 3.75rem;
+  }
+
+  .header-aside {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
 }

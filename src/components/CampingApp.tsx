@@ -1,6 +1,8 @@
 'use client';
+import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchMatrix, fetchParks, fetchSearch, fetchWeekendScan } from '@/lib/api';
+import EmptyState from './EmptyState';
 import FriSunFinder from './FriSunFinder';
 import SiteCard from './SiteCard';
 import WeekendFinder from './WeekendFinder';
@@ -152,21 +154,43 @@ function CampingApp() {
     <div className="app">
       <header className="header">
         <div className="header-inner">
-          <div>
-            <p className="eyebrow">NY State Parks · Reserve America</p>
-            <h1>Camping Availability</h1>
-            <p className="subtitle">Find Friday & Saturday weekend openings</p>
+          <div className="header-brand">
+            <Image
+              src="/images/camping-scene.png"
+              alt=""
+              width={80}
+              height={80}
+              className="header-icon"
+              priority
+              aria-hidden="true"
+            />
+            <div>
+              <p className="eyebrow">NY State Parks · Reserve America</p>
+              <h1>Camping Availability</h1>
+              <p className="subtitle">Find Friday & Saturday weekend openings</p>
+            </div>
           </div>
-          {park && (
-            <a
-              className="external-link"
-              href={`${park.baseUrl}/camping/${park.slug}/r/campgroundDetails.do?contractCode=${park.contractCode}&parkId=${park.parkId}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Book on Reserve America →
-            </a>
-          )}
+          <div className="header-aside">
+            {park && (
+              <a
+                className="external-link"
+                href={`${park.baseUrl}/camping/${park.slug}/r/campgroundDetails.do?contractCode=${park.contractCode}&parkId=${park.parkId}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Book on Reserve America →
+              </a>
+            )}
+            <Image
+              src="/images/bear-picnic.png"
+              alt=""
+              width={150}
+              height={150}
+              className="header-bear"
+              priority
+              aria-hidden="true"
+            />
+          </div>
         </div>
       </header>
 
@@ -196,6 +220,14 @@ function CampingApp() {
                 className={mode === 'weekends' ? 'active' : ''}
                 onClick={() => setMode('weekends')}
               >
+                <Image
+                  src="/images/camping-scene.png"
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="mode-icon"
+                  aria-hidden="true"
+                />
                 Weekends
               </button>
               <button
@@ -203,6 +235,14 @@ function CampingApp() {
                 className={mode === 'fri-sun' ? 'active' : ''}
                 onClick={() => setMode('fri-sun')}
               >
+                <Image
+                  src="/images/bear-picnic.png"
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="mode-icon"
+                  aria-hidden="true"
+                />
                 Fri → Sun
               </button>
               <button
@@ -210,6 +250,7 @@ function CampingApp() {
                 className={mode === 'search' ? 'active' : ''}
                 onClick={() => setMode('search')}
               >
+                <span className="mode-icon-emoji" aria-hidden="true">🔍</span>
                 Date Search
               </button>
               <button
@@ -217,6 +258,7 @@ function CampingApp() {
                 className={mode === 'matrix' ? 'active' : ''}
                 onClick={() => setMode('matrix')}
               >
+                <span className="mode-icon-emoji" aria-hidden="true">📅</span>
                 2-Week Grid
               </button>
             </div>
@@ -396,7 +438,7 @@ function CampingApp() {
             </div>
 
             {matrix.sites.length === 0 ? (
-              <p className="empty">No availability data on this page.</p>
+              <EmptyState>No availability data on this page.</EmptyState>
             ) : (
               <div className="table-wrap">
                 <table className="matrix-table">
@@ -462,7 +504,7 @@ function CampingApp() {
             </div>
 
             {availableSearchSites.length === 0 ? (
-              <p className="empty">No sites available for this weekend trip.</p>
+              <EmptyState>No sites available for this weekend trip.</EmptyState>
             ) : (
               <div className="site-grid">
                 {availableSearchSites.map((site) => (
@@ -480,6 +522,14 @@ function CampingApp() {
       </main>
 
       <footer className="footer">
+        <Image
+          src="/images/camping-scene.png"
+          alt=""
+          width={48}
+          height={48}
+          className="footer-icon"
+          aria-hidden="true"
+        />
         <p>
           Data from Reserve America HTML endpoints · see{' '}
           <code>docs/reserve-america-api.md</code> in the repo
